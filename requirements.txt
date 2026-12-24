@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+python-dotenv
+google-api-python-client
+emoji
+vaderSentiment
+scikit-learn
+
+# Only needed for the old Streamlit version (ytapp.py)
+streamlit
+matplotlib
+pandas

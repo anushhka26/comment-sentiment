@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>YouTube Comment Sentiment</title>
+  <meta name="description" content="See how a YouTube video's commenters feel, with interactive charts.">
+  <script src="/static/theme.js"></script>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="page-home">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="28" height="28">Comment Sentiment</a>
+      <button class="theme-toggle" type="button" hidden></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <h1>Find out what the comments really say</h1>
+        <p class="lede">Paste a YouTube link and explore how viewers feel, when the mood changed and which words they use.</p>
+        <form id="analyze-form" class="analyze-form" action="/results" novalidate>
+          <label class="visually-hidden" for="url">YouTube video link</label>
+          <input id="url" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off"
+                 spellcheck="false" placeholder="https://www.youtube.com/watch?v=..." aria-describedby="form-status" autofocus>
+          <button class="button" type="submit">Analyze</button>
+        </form>
+        <p id="form-status" class="form-status" role="status"></p>
+      </div>
+    </section>
+
+    <section id="recent" class="wrap section" hidden>
+      <div class="section-head">
+        <h2>Your recent videos</h2>
+        <button id="clear-recent" class="link-button" type="button">Clear list</button>
+      </div>
+      <ul id="recent-list" class="recent-list"></ul>
+    </section>
+
+    <section class="wrap section about">
+      <h2>What's in a report</h2>
+      <dl>
+        <div><dt>Overall mood</dt><dd>The share of positive, neutral and negative comments, and how strongly they lean.</dd></div>
+        <div><dt>Mood over time</dt><dd>When the comments were posted and how the balance shifted.</dd></div>
+        <div><dt>Common words</dt><dd>The words that come up in the most comments, for each sentiment.</dd></div>
+        <div><dt>The comments themselves</dt><dd>Click any chart to read the comments behind it, or search and sort them all.</dd></div>
+        <div><dt>Model comparison</dt><dd>How closely three machine learning models match the sentiment scores.</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <script src="/static/home.js"></script>
+</body>
+</html>

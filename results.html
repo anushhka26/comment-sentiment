@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Results - Comment Sentiment</title>
+  <meta name="description" content="See how a YouTube video's commenters feel, with interactive charts.">
+  <script src="/static/theme.js"></script>
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="page-results">
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/"><img src="/static/icon.svg" alt="" width="28" height="28">Comment Sentiment</a>
+      <form class="header-search" action="/results" role="search">
+        <label class="visually-hidden" for="header-url">YouTube video link</label>
+        <input id="header-url" name="url" type="text" inputmode="url" autocomplete="off" spellcheck="false" required placeholder="Paste another YouTube link">
+        <button class="button" type="submit">Analyze</button>
+      </form>
+      <button class="theme-toggle" type="button" hidden></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="loading" class="message" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      <p>Reading and scoring the comments...</p>
+    </div>
+
+    <div id="error" class="message" role="alert" hidden>
+      <h1>Couldn't analyze this video</h1>
+      <p id="error-text"></p>
+      <a class="button" href="/">Try another link</a>
+    </div>
+
+    <div id="results" hidden>
+      <section class="video">
+        <a id="thumb-link" class="thumb" target="_blank" rel="noopener"><img id="thumb" alt=""></a>
+        <div>
+          <h1 id="title"></h1>
+          <p id="channel" class="channel"></p>
+          <dl id="stats" class="stats"></dl>
+        </div>
+      </section>
+
+      <p id="sample" class="sample" hidden></p>
+
+      <div id="dashboard" class="dashboard">
+        <section class="panel panel-mood">
+          <h2>Overall mood</h2>
+          <div class="mood">
+            <div class="donut">
+              <svg id="donut" viewBox="0 0 200 200" aria-hidden="true"></svg>
+              <p class="donut-label"><strong id="donut-value"></strong><span id="donut-name"></span></p>
+            </div>
+            <div id="legend" class="legend"></div>
+          </div>
+        </section>
+
+        <section class="panel panel-spread">
+          <h2>How strong the feelings are</h2>
+          <p id="average" class="sub"></p>
+          <div id="spread" class="chart"></div>
+          <div class="axis-ends"><span>Very negative</span><span>Neutral</span><span>Very positive</span></div>
+        </section>
+
+        <section class="panel panel-time">
+          <h2>Mood over time</h2>
+          <p id="time-sub" class="sub"></p>
+          <div id="timeline" class="chart"></div>
+          <div id="time-axis" class="axis-ends"></div>
+        </section>
+
+        <section class="panel panel-words">
+          <div class="section-head">
+            <h2>Most-used words</h2>
+            <div id="word-tabs" class="tabs" role="group" aria-label="Sentiment"></div>
+          </div>
+          <p class="sub">Number of comments using each word</p>
+          <div id="words" class="bars"></div>
+        </section>
+
+        <section class="panel panel-models">
+          <h2>Model comparison</h2>
+          <p id="models-summary" class="sub"></p>
+          <div id="models" class="bars"></div>
+          <p id="models-note" class="note">The models are trained on VADER's labels, so accuracy shows how often they
+            agree with VADER, not how often they are right.</p>
+          <p id="left-out" class="note"></p>
+        </section>
+
+        <section class="panel panel-comments" id="comments">
+          <div class="section-head">
+            <h2 id="comments-heading" tabindex="-1">Comments</h2>
+            <div class="controls">
+              <input id="search" type="search" placeholder="Search comments" aria-label="Search comments">
+              <select id="sort" aria-label="Sort comments">
+                <option value="newest">Newest</option>
+                <option value="likes">Most liked</option>
+                <option value="positive">Most positive</option>
+                <option value="negative">Most negative</option>
+              </select>
+            </div>
+          </div>
+          <p class="comment-count"><span id="comment-count" role="status"></span>
+            <button id="clear-pick" class="link-button" type="button" hidden>Show all</button></p>
+          <ol id="comment-list" class="comment-list"></ol>
+          <button id="more" class="button button-quiet" type="button">Show more</button>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="pick-bar" class="pick-bar" hidden>
+    <span id="pick-text"></span>
+    <button id="pick-view" class="button" type="button">Read them</button>
+    <button id="pick-clear" class="link-button" type="button">Clear</button>
+  </div>
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="/static/results.js"></script>
+</body>
+</html>
